@@ -1,0 +1,7 @@
+# Each person's own database login
+config.local.php
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
