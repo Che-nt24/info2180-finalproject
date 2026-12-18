@@ -10,24 +10,26 @@ $users = db()->query('SELECT firstname, lastname, email, role, created_at FROM u
 </div>
 
 <div class="card">
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Created</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($users as $u): ?>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
                 <tr>
-                    <td class="strong"><?= e(full_name($u['firstname'], $u['lastname'])) ?></td>
-                    <td><?= e($u['email']) ?></td>
-                    <td><?= e($u['role']) ?></td>
-                    <td><?= e(format_datetime($u['created_at'])) ?></td>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Created</th>
                 </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <?php foreach ($users as $u): ?>
+                    <tr>
+                        <td class="strong"><?= e(full_name($u['firstname'], $u['lastname'])) ?></td>
+                        <td><?= e($u['email']) ?></td>
+                        <td><?= e($u['role']) ?></td>
+                        <td><?= e(format_datetime($u['created_at'])) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 </div>

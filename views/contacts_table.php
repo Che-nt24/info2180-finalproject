@@ -33,32 +33,34 @@ $contacts = $stmt->fetchAll();
 <?php if (!$contacts): ?>
     <p class="empty">No contacts found.</p>
 <?php else: ?>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Company</th>
-                <th>Type</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($contacts as $c): ?>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
                 <tr>
-                    <td class="strong">
-                        <a href="#contact/<?= (int) $c['id'] ?>"><?= e($c['title'] . '. ' . full_name($c['firstname'], $c['lastname'])) ?></a>
-                    </td>
-                    <td><?= e($c['email']) ?></td>
-                    <td><?= e($c['company']) ?></td>
-                    <td>
-                        <span class="badge <?= $c['type'] === 'Sales Lead' ? 'badge-sales' : 'badge-support' ?>">
-                            <?= e($c['type']) ?>
-                        </span>
-                    </td>
-                    <td><a href="#contact/<?= (int) $c['id'] ?>">View</a></td>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th class="col-type">Type</th>
+                    <th class="col-view"></th>
                 </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <?php foreach ($contacts as $c): ?>
+                    <tr>
+                        <td class="strong">
+                            <a href="#contact/<?= (int) $c['id'] ?>"><?= e($c['title'] . '. ' . full_name($c['firstname'], $c['lastname'])) ?></a>
+                        </td>
+                        <td><?= e($c['email']) ?></td>
+                        <td><?= e($c['company']) ?></td>
+                        <td class="col-type">
+                            <span class="badge <?= $c['type'] === 'Sales Lead' ? 'badge-sales' : 'badge-support' ?>">
+                                <?= e($c['type']) ?>
+                            </span>
+                        </td>
+                        <td class="col-view"><a href="#contact/<?= (int) $c['id'] ?>">View</a></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 <?php endif; ?>
