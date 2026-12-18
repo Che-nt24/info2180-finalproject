@@ -1,5 +1,4 @@
 <?php
-return ['user' => 'yourname', 'pass' => 'yourpassword'];
 
 $config = [
     'dsn'  => 'mysql:host=localhost;dbname=dolphin_crm;charset=utf8mb4',

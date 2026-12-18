@@ -28,7 +28,7 @@ require_admin_view();
             </label>
             <label class="field">Password
                 <input type="password" name="password" autocomplete="new-password" required>
-                <small class="hint">At least 8 characters, with a number, a lowercase and a capital letter.</small>
+                <small class="hint">At least 8 characters, with a number and a capital letter.</small>
                 <small class="field-error" data-error-for="password"></small>
             </label>
         </div>

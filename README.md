@@ -7,9 +7,9 @@ Default login: **admin@project2.com** / **password123**
 ## Setup
 
 1. Start Apache and MySQL in XAMPP.
-2. Put the `dolphin-crm` folder in `htdocs`.
+2. Put the `info2180-finalproject` folder in `htdocs`.
 3. In phpMyAdmin go to Import and run `schema.sql` (or `mysql -u root -p < schema.sql`).
-4. Go to http://localhost/dolphin-crm
+4. Go to http://localhost/info2180-finalproject
 
 If your MySQL user/password isn't root with no password, make a `config.local.php` file next to `config.php`:
 
@@ -31,7 +31,7 @@ It's in .gitignore so it won't get pushed.
 ## Security
 
 - Passwords hashed with `password_hash()` and checked with `password_verify()`
-- Password regex: 8+ characters with a number, a lowercase and a capital letter
+- Password regex: 8+ characters with a number and a capital letter
 - Prepared statements for every query
 - Inputs trimmed, tags stripped and validated; output escaped with `htmlspecialchars()`
 - Users page and Add User are checked on the server so only Admins can use them

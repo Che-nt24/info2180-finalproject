@@ -1,6 +1,6 @@
 // Dolphin CRM - all page loads and form submits are done with fetch (no page refresh)
 
-var passwordRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
+var passwordRegex = /^(?=.*\d)(?=.*[A-Z]).{8,}$/;
 
 window.addEventListener("hashchange", loadPage);
 document.addEventListener("DOMContentLoaded", loadPage);
@@ -16,7 +16,7 @@ function loadApp() {
 }
 
 // works out which page to show from the url hash e.g. #dashboard
-function loadPage() {
+function loadPage(onLoaded) {
     var content = document.getElementById("content");
     if (!content) return; // not logged in
 
@@ -57,6 +57,7 @@ function loadPage() {
             if (html === null) return;
             content.innerHTML = html;
             highlightNav(nav);
+            if (typeof onLoaded === "function") onLoaded();
         })
         .catch(function () {
             content.innerHTML = '<div class="alert alert-error">Could not load the page.</div>';
@@ -130,8 +131,10 @@ document.addEventListener("submit", function (e) {
             history.replaceState(null, "", "#dashboard");
             loadApp();
         } else if (form.dataset.onSuccess == "reload") {
-            // added a note, redraw the contact page
-            loadPage();
+            // added a note, redraw the contact page and show confirmation
+            loadPage(function () {
+                showFeedback(result.message, "success");
+            });
         } else {
             form.reset();
             showMessage(form, result.message, "success");
@@ -157,7 +160,7 @@ function checkForm(form) {
 
     var password = form.elements["password"];
     if (form.dataset.api == "api/add_user.php" && password.value != "" && !passwordRegex.test(password.value)) {
-        errors.password = "Password must be at least 8 characters and include a number, a lowercase letter and a capital letter.";
+        errors.password = "Password must be at least 8 characters and include a number and a capital letter.";
     }
 
     return errors;
@@ -252,8 +255,15 @@ function contactAction(btn, url) {
         }
         // reload the page so the new type/assignee/updated date shows
         fetch("views/contact.php?id=" + btn.dataset.id)
-            .then(function (res) { return res.text(); })
+            .then(function (res) {
+                if (res.status == 401) {
+                    loadApp();
+                    return null;
+                }
+                return res.text();
+            })
             .then(function (html) {
+                if (html === null) return;
                 document.getElementById("content").innerHTML = html;
                 showFeedback(result.message, "success");
             });

@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_post();
 
-$email    = trim((string) ($_POST['email'] ?? ''));
+$email    = strtolower(trim((string) ($_POST['email'] ?? '')));
 $password = (string) ($_POST['password'] ?? '');
 
 $errors = [];
