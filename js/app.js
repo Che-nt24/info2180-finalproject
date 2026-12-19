@@ -162,6 +162,14 @@ function checkForm(form) {
     if (form.dataset.api == "api/add_user.php" && password.value != "" && !passwordRegex.test(password.value)) {
         errors.password = "Password must be at least 8 characters and include a number and a capital letter.";
     }
+    
+    var phone = form.elements["telephone"];
+	if (phone && phone.value.trim() != "") {
+    	  var digits = phone.value.replace(/\D/g, "");
+          if (digits.length != 10) {
+       		 errors.telephone = "Enter a full 10-digit telephone number, e.g. 876-999-9999.";
+          }
+    }  
 
     return errors;
 }

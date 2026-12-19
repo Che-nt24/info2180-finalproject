@@ -29,6 +29,14 @@ function valid_name($name)
     return preg_match(NAME_REGEX, $name) === 1;
 }
 
+function valid_phone($phone)
+{
+    if (!preg_match(PHONE_REGEX, $phone)) {
+        return false;
+    }
+    return strlen(preg_replace('/\D/', '', $phone)) === 10;
+}
+
 function valid_email($email)
 {
     return filter_var($email, FILTER_VALIDATE_EMAIL) !== false && strlen($email) <= 255;
