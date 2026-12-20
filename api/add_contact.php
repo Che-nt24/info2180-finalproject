@@ -27,7 +27,7 @@ if (!valid_email($email)) {
     $errors['email'] = 'Enter a valid email address.';
 }
 if (!valid_phone($telephone)) {
-    $errors['telephone'] = 'Enter a full 10-digit telephone number, e.g. 876-999-9999.';
+    $errors['telephone'] = 'Enter a valid telephone number, e.g. 876-999-9999.';
 }
 if ($company === '' || mb_strlen($company) > 128) {
     $errors['company'] = 'Enter the company name.';

@@ -17,9 +17,9 @@ const CONTACT_TYPES = ['Sales Lead', 'Support'];
 const ROLES         = ['Admin', 'Member'];
 
 // 8+ characters, at least one number, one letter and one capital letter
-const PASSWORD_REGEX = '/^(?=.*\d)(?=.*[A-Z]).{8,}$/';
+const PASSWORD_REGEX = '/^(?=.*\d)(?=.*[a-zA-Z])(?=.*[A-Z]).{8,}$/';
 
-// letters, spaces, ' and - (so names like O'Neil or Mary-Jane work)
+// letters, spaces, ' and - (so names like O'Neil or Toni-Ann work)
 const NAME_REGEX = "/^[\p{L}][\p{L} '\-]{0,63}$/u";
 
 const PHONE_REGEX = '/^[0-9+\-() ]{7,32}$/';

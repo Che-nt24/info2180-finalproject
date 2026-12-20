@@ -21,7 +21,7 @@ if (!valid_email($email)) {
     $errors['email'] = 'Enter a valid email address.';
 }
 if (!preg_match(PASSWORD_REGEX, $password)) {
-    $errors['password'] = 'Password must be at least 8 characters and include a number and a capital letter.';
+    $errors['password'] = 'Password must be at least 8 characters and include a number, a lowercase letter and a capital letter.';
 }
 if (!in_array($role, ROLES, true)) {
     $errors['role'] = 'Choose Admin or Member.';
