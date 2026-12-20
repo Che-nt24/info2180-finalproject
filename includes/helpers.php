@@ -34,7 +34,8 @@ function valid_phone($phone)
     if (!preg_match(PHONE_REGEX, $phone)) {
         return false;
     }
-    return strlen(preg_replace('/\D/', '', $phone)) === 10;
+    $digits = strlen(preg_replace('/\D/', '', $phone));
+    return $digits >= 7 && $digits <= 15;
 }
 
 function valid_email($email)
